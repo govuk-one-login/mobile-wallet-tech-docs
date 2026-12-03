@@ -43,7 +43,7 @@ This diagram shows the exchange of a credential between a government service (th
     participant App as App
     participant OneLogin as GOV.UK One Login
     activate User
-    User->>CRI: Accesses your service
+    User->>CRI: Signs in to your service
     activate CRI
     CRI->>OneLogin: Authenticates user and<br> gets wallet_subject_id
     activate OneLogin
