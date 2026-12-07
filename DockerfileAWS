@@ -1,4 +1,4 @@
-FROM nginx:mainline-alpine-slim@sha256:ec0a9262ad198244bd6f7cdd827a0a16caa1974e4db315394d166c6764e8ad4d
+FROM nginx:mainline-alpine-slim@sha256:c293b28729906d97fa5302fce3bd79bd27a3ea9a5d9604e21c6ff0ebf14549fc
 
 COPY build /usr/share/nginx/html
 COPY nginx.conf /etc/nginx/nginx.conf
