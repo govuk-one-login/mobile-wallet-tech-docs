@@ -54,10 +54,14 @@ To get started, you need to [authenticate users with GOV.UK One Login](authentic
 
 ## Share compatible Transport Layer Security certificates
 
-GOV.UK Wallet connects to your credential issuer endpoints over HTTPS.
+GOV.UK Wallet connects to your credential issuer endpoints over HTTPS.  
 
-You must provide all the Transport Layer Security (TLS) certificates that GOV.UK Wallet needs for certificate pining. This may include intermediate and cross-signed certificates that support older operating systems (OS). Your TLS certificate chain must work with [every operating system that GOV.UK Wallet supports](/verify-credentials/test-with-sandbox/). 
+The app pins endpoints to specific root certificates as a security requirement. You must send us the SPKIs of your root certificates for your domain. We will bundle the SPKIs into the app for certificate pinning so the app can connect to your endpoints over HTTPS. 
 
-If you do not provide compatible certificates, GOV.UK Wallet can not retrieve your credential issuer metadata or your issued digital credential.  This is because certificate validation fails and prevents a successful TLS handshake.
+Your Transport Layer Ssecurity (TLS) certificate chain must work with [every operating system that GOV.UK Wallet supports](/verify-credentials/test-with-sandbox/). When the app connects, your server must send its endpoint TLS certificates and all potential intermediate certificates. The app needs these certificates to validate the chain. 
 
-You must tell us before you renew or replace a TLS certificate. This includes replacing a compromised certificate. We must update the pinned certificates before you make the change, so let us know as early as possible to minimise disruption to your service.
+If you use a cross-signed primary root certificate to support older browsers and mobile systems, your server must send that certificate too. It acts as an intermediate certificate in a chain to an older root. 
+
+If you do not provide compatible certificates, GOV.UK Wallet cannot retrieve your credential issuer metadata or your issued digital credential. This is because certificate validation fails and prevents a successful TLS handshake. 
+
+You must tell us before you renew or replace a TLS certificate, so we have time to deploy an app release with the updated pins. We recommend a minimum of one month’s notice. You should give us more notice around holiday periods like Christmas
