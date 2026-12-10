@@ -58,7 +58,7 @@ GOV.UK Wallet connects to your credential issuer endpoints over HTTPS.
 
 The app pins endpoints to specific root certificates as a security requirement. You must send us the SPKIs of your root certificates for your domain. We will bundle the SPKIs into the app for certificate pinning so the app can connect to your endpoints over HTTPS. 
 
-Your Transport Layer Ssecurity (TLS) certificate chain must work with [every operating system that GOV.UK Wallet supports](/verify-credentials/test-with-sandbox/). When the app connects, your server must send its endpoint TLS certificates and all potential intermediate certificates. The app needs these certificates to validate the chain. 
+Your Transport Layer Security (TLS) certificate chain must work with [every operating system that GOV.UK Wallet supports](/verify-credentials/test-with-sandbox/). When the app connects, your server must send its endpoint TLS certificates and all potential intermediate certificates. The app needs these certificates to validate the chain. 
 
 If you use a cross-signed primary root certificate to support older browsers and mobile systems, your server must send that certificate too. It acts as an intermediate certificate in a chain to an older root. 
 
