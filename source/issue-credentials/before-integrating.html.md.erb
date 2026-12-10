@@ -51,3 +51,17 @@ You should also:
 - use findings identified by your user research to meet your users’ needs, as specified in the [Government Design Principles](https://www.gov.uk/guidance/government-design-principles#start-with-user-needs)
 
 To get started, you need to [authenticate users with GOV.UK One Login](authenticate-users).
+
+## Share compatible Transport Layer Security certificates
+
+GOV.UK Wallet connects to your credential issuer endpoints over HTTPS.  
+
+The app pins endpoints to specific root certificates as a security requirement. You must send us the Subject Public Key Info (SPKI) of your root certificates for your domain. We will bundle the SPKIs into the app for certificate pinning so the app can connect to your endpoints over HTTPS. 
+
+Your Transport Layer Security (TLS) certificate chain must work with [every operating system that GOV.UK Wallet supports](/verify-credentials/test-with-sandbox/). When the app connects, your server must send its endpoint TLS certificates and all potential intermediate certificates. The app needs these certificates to validate the chain. 
+
+If you use a cross-signed primary root certificate to support older browsers and mobile systems, your server must send that certificate too. It acts as an intermediate certificate in a chain to an older root. 
+
+If you do not provide compatible certificates, GOV.UK Wallet cannot retrieve your credential issuer metadata or your issued digital credential. This is because certificate validation fails and prevents a successful TLS handshake. 
+
+You must tell us before you renew or replace a TLS certificate, so we have time to deploy an app release with the updated pins. We recommend a minimum of one month’s notice. You should give us more notice around holiday periods like Christmas
