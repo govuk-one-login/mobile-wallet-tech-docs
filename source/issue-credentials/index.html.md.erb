@@ -62,6 +62,9 @@ This diagram shows the exchange of a credential between a government service (th
     App->>CRI: Fetches CRI's metadata:<br> GET /.well-known/openid-credential-issuer
     activate CRI
     CRI-->>App: Returns CRI metadata
+    App->>App: Reads CRI metadata
+    activate App
+    App->>OneLogin: Calls authorization_server
     deactivate CRI
     App->>OneLogin: Exchanges pre-authorized code<br> for access token
     activate OneLogin
@@ -112,9 +115,7 @@ There is [more guidance on authenticating users with GOV.UK One Login](/issue-cr
 <ol>
   <li>A user signs in to your service.</li>
 
-  <li>Your service authenticates the user with GOV.UK One Login.</li>
-  
-  <li>Your service requests the user’s <code>wallet_subject_id</code> from the GOV.UK One Login <a href="https://docs.sign-in.service.gov.uk/integrate-with-integration-environment/authenticate-your-user/#retrieve-user-information"><code>/userinfo</code> endpoint</a>.</li>
+  <li>Your service authenticates the user with GOV.UK One Login and requests the user's <code>wallet_subject_id</code> from the GOV.UK One Login <a href="https://docs.sign-in.service.gov.uk/integrate-with-integration-environment/authenticate-your-user/#retrieve-user-information"><code>/userinfo</code> endpoint</a>. </li>
 
   <li>GOV.UK One Login returns the authenticated user’s <code>wallet_subject_id</code>.</li>
 </ol>
@@ -125,7 +126,7 @@ There's detailed guidance on [how GOV.UK One Login works](https://docs.sign-in.s
 
 There's more guidance on [generating and issuing a credential offer](/issue-credentials/credential-offer/).
 
-<ol start="5">
+<ol start="4">
   <li>Your service generates a credential offer that includes a signed <a href="/issue-credentials/credential-offer/#the-pre-authorised-code">pre-authorised code</a>.</li>
 
   <li>Your service renders the credential offer to the user as a QR code or deep-link.</li>
@@ -136,19 +137,20 @@ There's more guidance on [generating and issuing a credential offer](/issue-cred
 
   <li>The app authenticates the user with GOV.UK One Login.</li>
 
-  <li>The user scans the QR code or opens the deep link. This action passes the credential offer to GOV.UK Wallet.</li>
+  <li>The user scans the QR code or opens the deep link. This action passes the credential offer to GOV.UK Wallet to redeem.</li>
   
-  <li>GOV.UK Wallet receives the credential offer.</li>
 </ol>
 
 ### GOV.UK Wallet fetches an access token and requests a credential 
 
 There is more guidance on [publishing your credential issuer metadata](/issue-credentials/metadata/).
 
-<ol start="12">
+<ol start="10">
   <li>GOV.UK Wallet sends a <code>GET</code> request to your <code>/.well-known/openid-credential-issuer</code> endpoint to fetch your credential issuer metadata.</li>
 
-  <li>GOV.UK Wallet reads the <code>authorization_servers</code> from the credential issuer metadata your service returns.</li>
+  <li>Your service returns its credential issuer metadata.</li>
+
+  <li>GOV.UK Wallet reads the <code>authorization_servers</code> from the returned credential issuer metadata.</li>
 
   <li>GOV.UK Wallet calls the first <code>authorization_server</code> listed in the issuer metadata. This must be GOV.UK One Login.</li>
   
@@ -171,7 +173,7 @@ There is more guidance on [publishing your credential issuer metadata](/issue-cr
 
 There is more guidance on [issuing a credential](/issue-credentials/credential/).
 
-<ol start="22">
+<ol start="21">
   <li>Your service sends a <code>GET</code> request to the GOV.UK One Login <code>/.well-known/jwks.json</code> to fetch its public keys, which verify the signature on the access token issued by GOV.UK One Login.</li>
 
   <li>GOV.UK One Login returns its public keys as a JWKS.</li>
@@ -189,7 +191,7 @@ There is more guidance on [issuing a credential](/issue-credentials/credential/)
 
 There is guidance on how you should [sign your mdoc credentials](/issue-credentials/sign-mdoc-credentials) so they can be verified.
 
-<ol start="28">
+<ol start="27">
   <li>GOV.UK Wallet sends a <code>GET</code> request to your <a href="/issue-credentials/iacas"><code>/iacas</code> endpoint</a> to fetch your Issuing Authority Certificate Authority (IACA) root certificate. This certificate is used to verify the certificate chain in the credential that was issued by your service.</li>
 
   <li>Your service returns its IACA root certificate to GOV.UK Wallet.</li>
@@ -205,10 +207,11 @@ There is more guidance on [how GOV.UK Wallet notifies your service](/issue-crede
 
 The following steps are optional. If you do not offer a `/notification` endpoint then GOV.UK Wallet will not send a notification.
 
-<ol start="32">
+<ol start="31">
   <li>GOV.UK Wallet sends a <code>POST</code> request to your <code>/notification</code> endpoint to notify your service. This notification will confirm whether GOV.UK Wallet successfully stored the credential, or failed to store it.</li>
 
   <li>Your service records the notification.</li>
 
   <li>Your service returns an empty response to GOV.UK Wallet.</li>
 </ol>
+
