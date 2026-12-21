@@ -23,6 +23,19 @@ Your team or department can start issuing mdoc credentials to GOV.UK Wallet by f
   </strong>
 </div>
 
+## Issuer endpoints to build
+
+You must build these APIs to issue your credential to GOV.UK Wallet:
+
+| CRI Endpoint| URL | Description|
+|----|----|----|
+| Credential offer | `GET /credential_offer` | Returns your [credential offer](/issue-credentials/credential-offer/). Must present it as a QR code or deep link. Credential offer must conform to the [(OID4VCI)](https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0-14.html) credential offer format.|
+| Metadata| `GET /.well-known/openid-credential-issuer`| Returns your [credential issuer metadata](/issue-credentials/metadata/).|
+| Public keys| `GET /.well-known/jwks.json` | Returns your public keys as a [JSON Web Key Set (JWKS)](/issue-credentials/jwks/). |
+| Credential | `POST /credential` | Returns your [credential](/issue-credentials/credential/). |
+| IACAS | `GET /iacas` | Returns your [IACAS root certificate](https://docs.wallet.service.gov.uk/issue-credentials/iacas/). |
+| Notification | `POST /notification` | Confirms GOV.UK Wallet has [stored your credential](/issue-credentials/notification/#handle-notifications-from-gov-uk-wallet).| 
+
 ## Understand GOV.UK Wallet’s credential exchange flow
 
 This diagram shows the exchange of a credential between a government service (the ‘credential issuer’) and GOV.UK Wallet. This diagram, and the descriptions below it, are an explanation of each step in the process.
