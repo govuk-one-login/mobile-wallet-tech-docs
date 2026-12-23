@@ -2,3 +2,4 @@
 
 * @govuk-one-login/mobile-wallet-team @govuk-one-login/mobile-leads @govuk-one-login/mobile-wallet-backend @govuk-one-login/tech-writers
 /template.yaml @govuk-one-login/reliability-engineering-x
+/.github/ @govuk-one-login/reliability-engineering-x
