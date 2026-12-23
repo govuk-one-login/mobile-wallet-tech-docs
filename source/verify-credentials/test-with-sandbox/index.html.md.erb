@@ -9,7 +9,9 @@ layout: verifier
 
 # Testing your in-person verification service with the GOV.UK Wallet sandbox
 
-The GOV.UK Wallet sandbox lets you create a test digital driving licence and save it to your GOV.UK Wallet test app. You can then present the test digital driving licence to your in-person verification service and confirm it can [receive credential information](/verify-credentials).
+You can use the GOV.UK Wallet sandbox to create a test digital driving licence and save it to your GOV.UK Wallet test app. You can then present the test digital driving licence to your in-person verification service and confirm it can [receive credential information](/verify-credentials).
+
+You must complete [mandatory testing scenarios](/test-for-production) in the GOV.UK Wallet sandbox before your verifier service can use GOV.UK Wallet credentials in production.
 
 The GOV.UK Wallet sandbox contains:
 
@@ -18,7 +20,15 @@ The GOV.UK Wallet sandbox contains:
 - a [mock Status List Service](#using-the-gov-uk-wallet-sandbox-mock-status-list-service) that lets you revoke or check the status of your test digital driving licence
 - a certificate authority that provides a certificate that authenticates you when connecting to the GOV.UK Wallet test app
 
-You must not use the GOV.UK Wallet sandbox tools in your production environment or as part of your live deployment process. The tools are limited to validating the integration with your verification service, and can not be used to test all credential types and attributes. You must write and maintain your own test suite in addition to the GOV.UK Wallet sandbox tools.
+You must not use the GOV.UK Wallet sandbox tools: 
+
+* in your production environment 
+* as part of your live deployment process 
+* for performance, load, stress or penetration testing 
+
+The GOV.UK Wallet sandbox tools are limited to validating the integration with your verifier service and can not be used to test all credential types and attributes. You must write and maintain your own test suite within your own environment and infrastructure. 
+
+You must not conduct testing against the GOV.UK Wallet production environment.
 
 To use the document builder and the GOV.UK Wallet test app on an Android or iOS device, your device must meet these compatibility requirements:
 

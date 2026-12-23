@@ -1,0 +1,71 @@
+---
+title: Testing your verification service is ready for production
+weight: 15
+last_reviewed_on: 2026-12-18
+review_in: 6 months
+layout: verifier
+
+---
+
+# Testing your verification service is ready for production
+
+You must test your verification service in the GOV.UK Wallet sandbox before you can use GOV.UK Wallet credentials in production. You should complete this testing early so that we can help you resolve any problems. 
+
+Testing in the GOV.UK Wallet sandbox does not certify or approve your service’s production readiness or replace your own testing. You are responsible for the wider testing and assurance of your service. 
+
+Currently, this guidance only covers testing in-person verification scenarios. We will update this guidance and add a [documentation update](/#documentation-updates) when new scenarios are available.
+
+## Before you move to production 
+
+Before you can use GOV.UK Wallet credentials in production, you must: 
+
+* successfully complete all [mandatory test scenarios](#mandatory-test-scenarios) in the GOV.UK Wallet sandbox 
+* declare that you have successfully completed these test scenarios in the production onboarding request form completed by your DVS lead in ServiceNow 
+* accept the Production Terms and Conditions related to testing and the interoperability of your service
+
+If you do not complete these steps, GDS will not accept your request to move to production. 
+
+You do not need to send us evidence of your successful testing. 
+
+## Completing test scenarios in the GOV.UK Wallet sandbox 
+
+The GOV.UK Wallet onboarding team will send you the test steps to complete these scenarios. You must use the GOV.UK Wallet sandbox document builder to [issue a valid example credential](/#issue-a-new-test-digital-driving-licence) that you will use for testing. 
+
+### Mandatory test scenarios 
+
+Using a valid example credential, your service must be able to handle a scenario where the holder: 
+
+* confirms consent to share the attributes you request 
+* denies consent to share the attributes you request 
+
+### Recommended test scenarios 
+
+Your service should also be able to handle other test scenarios where they are relevant to your use case, including: 
+
+* requesting a credential without a mandatory attribute (for example, a portrait) 
+* the holder or the verifier disconnecting Bluetooth during an interaction 
+* receiving a revoked credential and other offline interactions with Bluetooth, where supported 
+* the holder or the verifier cancelling the sharing session 
+* requesting more than the number of allowed attributes 
+
+## Test scenarios again after changes  
+
+You should test your service again in the GOV.UK Wallet sandbox when a change could affect how your service works with GOV.UK Wallet. 
+
+This includes when: 
+
+* you make a significant change to your GOV.UK Wallet integration or verifier implementation 
+* you change how your service requests, receives, validates or processes information from GOV.UK Wallet 
+* you start using a new GOV.UK Wallet credential 
+* you start requesting new or different attributes from a credential 
+* you add a new verification journey (for example, online verification) 
+* GOV.UK Wallet makes a significant change to an interface or technical specification 
+* you need to investigate an interoperability issue or verify a fix 
+
+When GOV.UK Wallet makes a change that could affect interoperability, we will post a [documentation update](/#documentation-updates) and inform DVS providers directly through a regular update. We will also add new test capabilities and example test credentials to the GOV.UK Wallet sandbox when these are required to test a change. 
+
+You are responsible for assessing how a change affects your service and deciding what testing you need to complete before using the changed capability in production. 
+
+You do not normally need to repeat your production onboarding request form declaration when a new credential attribute is introduced through a verification journey you already use. Your earlier declaration and the Production Terms and Conditions continue to apply to the new attribute. 
+
+If you start using a new type of verification journey (for example, online verification or unattended verification at a Kiosk/e-Gate), you must meet the testing requirements for that journey before using it in production. 
